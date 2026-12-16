@@ -1,1 +1,116 @@
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>莱博短剧 LB VIDEO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:linear-gradient(120deg,#42205d,#171020)}
+.logo{font-size:27px;font-weight:bold;color:#f5bd62}
+header p{font-size:12px;color:#ddd}
+nav{display:flex;justify-content:space-around;padding:15px;background:#21182d;position:sticky;top:0}
+nav span{font-size:13px;color:#ddd}
+main{padding:15px}
+.banner{padding:25px 18px;border-radius:14px;background:linear-gradient(120deg,#78439b,#291638)}
+.banner h2{margin-top:0}
+h3{margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.item{background:#251c31;border-radius:12px;overflow:hidden}
+.cover{height:165px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:bold;color:#f8d69d;background:linear-gradient(140deg,#88528c,#29203b)}
+.c2{background:linear-gradient(140deg,#9b443c,#29172d)}
+.c3{background:linear-gradient(140deg,#285c75,#191b31)}
+.c4{background:linear-gradient(140deg,#97713c,#30203a)}
+.info{padding:10px}
+.info b{font-size:14px}
+.info p{font-size:12px;color:#aaa}
+.tag{font-size:11px;color:#f5bd62}
+#play{display:none;padding:15px}
+button{border:0;border-radius:8px;padding:12px;background:#f5bd62;color:#21152b;font-weight:bold}
+.back{background:#382641;color:white}
+.video{height:300px;background:#050407;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:15px;color:#ddd}
+.episodes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.episodes button{background:#30243d;color:white}
+.episodes button.active{background:#f5bd62;color:#21152b}
+footer{text-align:center;padding:25px;color:#887c95;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LB 莱博短剧</div>
+<p>LB VIDEO · 好剧不停更</p>
+</header>
+<nav>
+<span onclick="home()">首页</span>
+<span onclick="alert('都市、爱情、古装、逆袭、悬疑')">分类</span>
+<span onclick="alert('热门短剧排行榜')">排行榜</span>
+<span onclick="alert('VIP会员即将开放')">VIP会员</span>
+</nav>
+<main id="homePage">
+<div class="banner">
+<h2>精彩短剧 每天免费看</h2>
+<p>热门推荐 · 精品短剧 · 每日更新</p>
+</div>
+<h3>🔥 热门推荐</h3>
+<div class="grid">
+<div class="item" onclick="openDrama('霸总的闪婚娇妻')">
+<div class="cover">霸总的<br>闪婚娇妻</div>
+<div class="info"><b>霸总的闪婚娇妻</b><p>都市 · 爱情</p><span class="tag">热门短剧</span></div>
+</div>
+<div class="item" onclick="openDrama('重生之逆风翻盘')">
+<div class="cover c2">重生之<br>逆风翻盘</div>
+<div class="info"><b>重生之逆风翻盘</b><p>重生 · 逆袭</p><span class="tag">人气推荐</span></div>
+</div>
+<div class="item" onclick="openDrama('她的秘密人生')">
+<div class="cover c3">她的<br>秘密人生</div>
+<div class="info"><b>她的秘密人生</b><p>悬疑 · 都市</p><span class="tag">新剧上线</span></div>
+</div>
+<div class="item" onclick="openDrama('龙王归来')">
+<div class="cover c4">龙王归来</div>
+<div class="info"><b>龙王归来</b><p>热血 · 逆袭</p><span class="tag">精选推荐</span></div>
+</div>
+</div>
+<h3>🏆 热门排行榜</h3>
+<p>1　霸总的闪婚娇妻</p>
+<p>2　重生之逆风翻盘</p>
+<p>3　她的秘密人生</p>
+</main>
+<section id="play">
+<button class="back" onclick="home()">← 返回首页</button>
+<h3 id="title">短剧播放</h3>
+<div class="video"><div>▶<p>视频播放区域</p><small>接入正版视频地址后即可播放</small></div></div>
+<h3>选择剧集</h3>
+<div class="episodes" id="episodes"></div>
+<p id="now">当前：第1集</p>
+</section>
+<footer>莱博短剧 LB VIDEO © 2026</footer>
+<script>
+function openDrama(name){
+document.getElementById('homePage').style.display='none';
+document.getElementById('play').style.display='block';
+document.getElementById('title').innerText=name;
+let box=document.getElementById('episodes');
+box.innerHTML='';
+for(let i=1;i<=20;i++){
+let b=document.createElement('button');
+b.innerText='第'+i+'集';
+if(i===1)b.className='active';
+b.onclick=function(){
+box.querySelectorAll('button').forEach(x=>x.className='');
+b.className='active';
+document.getElementById('now').innerText='当前：第'+i+'集';
+};
+box.appendChild(b);
+}
+window.scrollTo(0,0);
+}
+function home(){
+document.getElementById('homePage').style.display='block';
+document.getElementById('play').style.display='none';
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
